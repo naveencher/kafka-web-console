@@ -1,0 +1,146 @@
+# Trading Bot Configuration
+
+# Exchange Configuration
+exchange:
+  name: "binance"  # Options: binance, coinbase, kraken, etc.
+  api_key: "YOUR_API_KEY_HERE"
+  api_secret: "YOUR_API_SECRET_HERE"
+  testnet: true  # Use testnet for paper trading
+
+# Alternative data source (for stocks/forex)
+data_source:
+  provider: "yfinance"  # Options: yfinance, ccxt
+  
+# Trading Configuration
+trading:
+  # Trading pairs to monitor
+  symbols:
+    - "BTC/USDT"
+    - "ETH/USDT"
+    - "BNB/USDT"
+  
+  # Time intervals for analysis
+  timeframes:
+    - "1h"
+    - "4h"
+    - "1d"
+  
+  # Default trading amount (in base currency)
+  trade_amount: 1000
+  
+  # Maximum number of concurrent positions
+  max_positions: 3
+  
+  # Slippage tolerance (%)
+  slippage: 0.1
+
+# Risk Management
+risk_management:
+  # Maximum risk per trade (% of portfolio)
+  max_risk_per_trade: 2.0
+  
+  # Maximum total portfolio risk (%)
+  max_portfolio_risk: 6.0
+  
+  # Stop loss (%)
+  stop_loss: 3.0
+  
+  # Take profit (%)
+  take_profit: 6.0
+  
+  # Trailing stop loss
+  trailing_stop:
+    enabled: true
+    activation_profit: 2.0  # Activate after this % profit
+    trail_percent: 1.0      # Trail by this %
+
+# Strategy Configuration
+strategies:
+  momentum:
+    # RSI parameters
+    rsi_period: 14
+    rsi_oversold: 30
+    rsi_overbought: 70
+    
+    # Moving average parameters
+    fast_ma: 20
+    slow_ma: 50
+    
+    # Volume confirmation
+    volume_factor: 1.5
+  
+  mean_reversion:
+    # Bollinger Bands
+    bb_period: 20
+    bb_std: 2
+    
+    # Mean reversion threshold
+    deviation_threshold: 2.5
+    
+    # Lookback period
+    lookback_period: 100
+  
+  breakout:
+    # Support/Resistance lookback
+    lookback_period: 20
+    
+    # Breakout confirmation
+    volume_confirmation: true
+    confirmation_candles: 2
+    
+    # ATR multiplier for stop loss
+    atr_multiplier: 2.0
+
+# Backtesting Configuration
+backtesting:
+  # Initial capital
+  initial_capital: 10000
+  
+  # Commission (%)
+  commission: 0.1
+  
+  # Data history to fetch (days)
+  history_days: 365
+
+# Notifications
+notifications:
+  telegram:
+    enabled: false
+    bot_token: "YOUR_TELEGRAM_BOT_TOKEN"
+    chat_id: "YOUR_TELEGRAM_CHAT_ID"
+  
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    email: "your_email@gmail.com"
+    password: "your_app_password"
+    recipient: "recipient@gmail.com"
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/trading_bot.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# Database Configuration
+database:
+  # SQLite for local storage
+  url: "sqlite:///trading_bot.db"
+  
+  # Redis for caching (optional)
+  redis:
+    enabled: false
+    host: "localhost"
+    port: 6379
+    db: 0
+
+# Performance Monitoring
+monitoring:
+  # Performance metrics update interval (seconds)
+  update_interval: 300
+  
+  # Save performance reports
+  save_reports: true
+  reports_dir: "reports/"
